@@ -7,7 +7,6 @@ import {
   Film,
   Tv,
   ChevronRight,
-  Sparkles,
 } from "lucide-react";
 
 import TMDBApi from "../../../core/tmdbApi";
