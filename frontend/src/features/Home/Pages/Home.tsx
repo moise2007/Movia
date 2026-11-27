@@ -10,6 +10,7 @@ import {
 } from "lucide-react";
 
 import TMDBApi from "../../../core/tmdbApi";
+import MovieImage from "../../../components/MoviaImage";
 
 type Movie = {
   id: number;
@@ -25,80 +26,7 @@ const imageUrl = (path: string | null, size = "w500") =>
   path ? `https://image.tmdb.org/t/p/${size}${path}` : null;
 
 
-/* IMAGE AVEC ANIMATION MOVIA */
-type MovieImageProps = {
-  src: string | null;
-  alt: string;
-  className?: string;
-  imageClassName?: string;
-  loading?: "eager" | "lazy";
-};
 
-function MovieImage({
-  src,
-  alt,
-  className = "",
-  imageClassName = "",
-  loading = "lazy",
-}: MovieImageProps) {
-  const [isLoading, setIsLoading] = useState(Boolean(src));
-  const [hasError, setHasError] = useState(!src);
-
-  useEffect(() => {
-    setIsLoading(Boolean(src));
-    setHasError(!src);
-  }, [src]);
-
-  return (
-    <div className={`relative overflow-hidden bg-[#170e18] ${className}`}>
-      {/* ÉCRAN DE CHARGEMENT MOVIA */}
-      {(isLoading || hasError) && (
-        <div className="absolute inset-0 z-10 flex items-center justify-center bg-gradient-to-br from-[#211323] via-[#170e18] to-[#100910]">
-          <div className="flex flex-col items-center">
-
-            {/* Logo animé */}
-            <div className="relative flex h-16 w-16 items-center justify-center">
-              <div className="absolute inset-0 animate-ping rounded-full border border-pink-500/20" />
-
-              <div className="absolute inset-0 animate-spin rounded-full border-2 border-transparent border-t-pink-500 border-r-pink-500/30" />
-
-              <span className="relative text-2xl font-black tracking-tighter text-pink-500">
-                movia<span className="text-white">.</span>
-              </span>
-            </div>
-
-            <span className="mt-4 text-[10px] font-bold tracking-[0.3em] text-pink-400/80">
-              {hasError ? "MOVIA" : "CHARGEMENT"}
-            </span>
-
-            {!hasError && (
-              <div className="mt-3 h-[2px] w-12 overflow-hidden rounded-full bg-white/10">
-                <div className="h-full w-1/2 animate-[loading_1.2s_ease-in-out_infinite] rounded-full bg-pink-500" />
-              </div>
-            )}
-          </div>
-        </div>
-      )}
-
-      {/* IMAGE */}
-      {src && (
-        <img
-          src={src}
-          alt={alt}
-          loading={loading}
-          onLoad={() => setIsLoading(false)}
-          onError={() => {
-            setIsLoading(false);
-            setHasError(true);
-          }}
-          className={`relative z-0 h-full w-full transition-opacity duration-700 ${
-            isLoading || hasError ? "opacity-0" : "opacity-100"
-          } ${imageClassName}`}
-        />
-      )}
-    </div>
-  );
-}
 
 export default function Home() {
   const [movies, setMovies] = useState<Movie[]>([]);
