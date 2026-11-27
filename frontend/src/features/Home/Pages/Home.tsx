@@ -160,10 +160,10 @@ export default function Home() {
             <div className="pointer-events-none absolute inset-0 z-10 bg-gradient-to-r from-[#100910] via-[#100910]/85 to-transparent" />
             <div className="pointer-events-none absolute inset-0 z-10 bg-gradient-to-t from-[#100910] via-transparent to-transparent" />
 
-            <div className="relative z-20 flex min-h-[500px] max-w-3xl flex-col justify-end p-6 sm:min-h-[570px] sm:p-12 lg:p-16">
+            <div className="absolute top-2 z-20 flex min-h-[500px] max-w-3xl flex-col justify-end p-6 sm:min-h-[570px] sm:p-12 lg:p-16">
 
               <div className="mb-5 flex w-fit items-center gap-2 rounded-full border border-pink-400/20 bg-pink-500/10 px-4 py-2 text-xs font-bold uppercase tracking-wider text-pink-300">
-                <Sparkles size={14} />
+                
                 À découvrir sur Movia
               </div>
 
