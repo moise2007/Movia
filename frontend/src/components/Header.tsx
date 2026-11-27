@@ -39,6 +39,7 @@ export default function Header() {
               end={link.path === "/"}
               className={linkClass}
             >
+              {link.name}
             </NavLink>
           ))}
         </nav>
