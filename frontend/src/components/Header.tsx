@@ -39,11 +39,6 @@ export default function Header() {
               end={link.path === "/"}
               className={linkClass}
             >
-              {({ isActive }) => (
-                <span className="relative py-2 font-sans text-[14px] font-medium">
-                  {link.name}
-                </span>
-              )}
             </NavLink>
           ))}
         </nav>

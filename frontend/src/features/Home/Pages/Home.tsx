@@ -1,14 +1,11 @@
 
 import { useEffect, useState } from "react";
-import { Link, NavLink } from "react-router";
+import { Link} from "react-router";
 import {
-  Search,
   Play,
   Star,
   Film,
   Tv,
-  Menu,
-  X,
   ChevronRight,
   Sparkles,
 } from "lucide-react";
@@ -28,11 +25,6 @@ type Movie = {
 const imageUrl = (path: string | null, size = "w500") =>
   path ? `https://image.tmdb.org/t/p/${size}${path}` : null;
 
-const navItems = [
-  { label: "Accueil", path: "/" },
-  { label: "Films", path: "/movies" },
-  { label: "Séries", path: "/series" },
-];
 
 /* IMAGE AVEC ANIMATION MOVIA */
 type MovieImageProps = {
@@ -113,8 +105,7 @@ export default function Home() {
   const [movies, setMovies] = useState<Movie[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
-  const [search, setSearch] = useState("");
-  const [menuOpen, setMenuOpen] = useState(false);
+  const [search, ] = useState("");
 
   async function getMovies() {
     try {
