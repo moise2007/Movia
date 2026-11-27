@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 
 import TMDBApi from "../../../core/tmdbApi";
+import MovieImage from "../../../components/MoviaImage";
 
 type CastMember = {
   id: number;
@@ -252,7 +253,7 @@ export default function SeriesDetails() {
               <article key={season.id} className="min-w-0">
                 <div className="aspect-[2/3] overflow-hidden rounded-2xl bg-[#241725]">
                   {season.poster_path ? (
-                    <img
+                    <MovieImage
                       src={imageUrl(season.poster_path) ?? ""}
                       alt={season.name}
                       loading="lazy"
@@ -301,7 +302,7 @@ export default function SeriesDetails() {
               <article key={actor.id} className="min-w-0">
                 <div className="aspect-[3/4] overflow-hidden rounded-2xl bg-[#241725]">
                   {actor.profile_path ? (
-                    <img
+                    <MovieImage
                       src={`https://image.tmdb.org/t/p/w300${actor.profile_path}`}
                       alt={actor.name}
                       loading="lazy"

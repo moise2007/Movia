@@ -10,6 +10,7 @@ import {
 } from "lucide-react";
 
 import TMDBApi from "../../../core/tmdbApi";
+import MovieImage from "../../../components/MoviaImage";
 
 type Serie = {
   id: number;
@@ -157,7 +158,7 @@ export default function Series() {
               >
                 <div className="relative aspect-[2/3] overflow-hidden rounded-2xl bg-[#241725]">
                   {imageUrl(serie.poster_path) ? (
-                    <img
+                    <MovieImage
                       src={imageUrl(serie.poster_path)!}
                       alt={serie.name}
                       loading="lazy"

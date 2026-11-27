@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router";
 import { Search, Star, Film, ChevronLeft, ChevronRight } from "lucide-react";
 import TMDBApi from "../../../core/tmdbApi";
+import MovieImage from "../../../components/MoviaImage";
 
 type Movie = {
   id: number;
@@ -157,7 +158,7 @@ export default function Movies() {
               >
                 <div className="relative aspect-[2/3] overflow-hidden rounded-2xl bg-[#241725]">
                   {imageUrl(movie.poster_path) ? (
-                    <img
+                    <MovieImage
                       src={imageUrl(movie.poster_path)!}
                       alt={movie.title}
                       loading="lazy"
