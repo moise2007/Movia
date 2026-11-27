@@ -1,0 +1,1 @@
+export type method = "POST" | "DELETE" | "GET" | "PATCH" | "PUT"
